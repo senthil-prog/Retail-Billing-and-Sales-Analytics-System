@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f6fb;color:#1e293b;display:flex;min-height:100vh}
+.side{width:260px;background:#17255a;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
+.side h1{margin:0 0 30px 10px}.side h1 span{color:#60a5fa}
+.side small{margin-left:10px;color:#94a3b8;letter-spacing:1px}
+.nav a{display:block;padding:14px;margin-top:8px;border-radius:10px;cursor:pointer}
+.nav a:hover{background:#22337a}.nav a.active{background:#2563eb}
+.foot{position:absolute;bottom:20px;left:26px;font-size:13px;color:#cbd5e1}
+main{flex:1;padding:24px 32px;max-width:100%;overflow-x:auto}
+.card{background:#fff;border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 1px 4px #0001}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h2{margin:0}.muted{color:#64748b;margin:4px 0}
+.user{display:flex;gap:12px;align-items:center}
+.av{background:#2563eb;color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.big{font-size:34px;font-weight:700;color:#1d4ed8;margin:10px 0}.ok{color:#16a34a;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0}th{background:#f1f5f9;color:#475569}
+input,select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 6px 4px 0;font-size:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.btn,button{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+button:disabled{background:#94a3b8}.del{background:#dc2626;padding:6px 12px}
+.list{max-height:340px;overflow:auto;margin:10px 0}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0}
+.item small{display:block;color:#64748b}
+.tot{font-size:16px;line-height:1.8}.low{color:#dc2626;font-weight:700}
+.bar-row{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:8px 0}
+.bar{background:#e2e8f0;border-radius:6px;height:16px}.bar i{display:block;height:100%;background:#2563eb;border-radius:6px}
+@media(max-width:800px){.side{display:none}.two{grid-template-columns:1fr}}

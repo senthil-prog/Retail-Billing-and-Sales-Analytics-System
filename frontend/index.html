@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Billing & Sales Analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <h1>Retail<span>Pro</span></h1>
+  <small>MAIN MENU</small>
+  <nav class="nav">
+    <a data-page="dashboard">▦ Dashboard</a>
+    <a data-page="billing">▣ Billing / POS</a>
+    <a data-page="products">📦 Products</a>
+    <a data-page="customers">👥 Customers</a>
+    <a data-page="sales">💳 Sales History</a>
+    <a data-page="analytics">📊 Analytics</a>
+  </nav>
+  <p class="foot">Retail Management System<br>Version 1.0.0</p>
+</aside>
+<main>
+  <header class="card top">
+    <div><h2 id="title">Dashboard</h2><p class="muted">Welcome to RetailPro Management</p></div>
+    <div class="user"><span class="av">A</span><div><b>Admin</b><br><span class="muted">Administrator</span></div></div>
+  </header>
+
+  <section class="page" id="dashboard">
+    <h3>Business Overview</h3>
+    <div class="grid">
+      <div class="card"><p class="muted">Today's Revenue</p><div class="big" id="k-rev">₹0.00</div><p class="ok">Today's total sales</p></div>
+      <div class="card"><p class="muted">Total Orders</p><div class="big" id="k-ord">0</div><p class="ok">Today's transactions</p></div>
+      <div class="card"><p class="muted">Total Products</p><div class="big" id="k-prod">0</div><p class="ok">Products in inventory</p></div>
+      <div class="card"><p class="muted">Low Stock Items</p><div class="big" id="k-low">0</div><p class="ok">Stock needs attention</p></div>
+    </div>
+    <div class="card"><h3>Recent Transactions</h3>
+      <table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Amount</th></tr></thead><tbody id="recent"></tbody></table></div>
+    <div class="card"><h3>Monthly Sales Overview</h3><div id="monthly"></div></div>
+  </section>
+
+  <section class="page" id="billing" hidden>
+    <div class="two">
+      <div class="card"><h3>Products</h3>
+        <input id="psearch" placeholder="Search product..." oninput="drawProd()">
+        <div id="plist" class="list"></div></div>
+      <div class="card"><h3>Current Bill</h3>
+        <select id="cust"></select>
+        <div id="cart" class="list"></div>
+        <div class="row"><input id="disc" type="number" min="0" value="0" oninput="drawCart()" placeholder="Discount ₹">
+          <select id="pay"><option>Cash</option><option>UPI</option><option>Card</option></select></div>
+        <p id="totals" class="tot"></p>
+        <button class="btn" onclick="checkout()">Complete Sale</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="products" hidden>
+    <div class="card"><h3>Add Product</h3>
+      <form class="row" onsubmit="saveProduct(event)">
+        <input name="name" placeholder="Product name" required><input name="category" placeholder="Category">
+        <input name="price" type="number" step="0.01" placeholder="Price ₹" required><input name="stock" type="number" placeholder="Stock" required>
+        <button class="btn">Save Product</button></form></div>
+    <div class="card"><h3>All Products</h3>
+      <table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody id="ptable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="customers" hidden>
+    <div class="card"><h3>Add Customer</h3>
+      <form class="row" onsubmit="saveCustomer(event)">
+        <input name="name" placeholder="Customer name" required><input name="phone" placeholder="Phone"><input name="email" placeholder="Email">
+        <button class="btn">Save Customer</button></form></div>
+    <div class="card"><h3>All Customers</h3>
+      <table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Orders</th><th>Total Spent</th><th></th></tr></thead><tbody id="ctable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="sales" hidden>
+    <div class="card"><h3>Sales History</h3>
+      <input id="ssearch" placeholder="Search invoice or customer..." oninput="sales()">
+      <table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Payment</th><th>Total</th></tr></thead><tbody id="stable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="analytics" hidden>
+    <div class="grid" id="asum"></div>
+    <div class="card"><h3>Monthly Revenue</h3><div id="amonthly"></div></div>
+    <div class="two"><div class="card"><h3>Top Products (units sold)</h3><div id="atop"></div></div>
+    <div class="card"><h3>Revenue by Category</h3><div id="acat"></div></div></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
